@@ -1,0 +1,10 @@
+{
+  "name": "coco-auth-app",
+  "version": "1.0.0",
+  "description": "واجهة المصادقة لتطبيق COCO - إنشاء حساب، تسجيل الدخول، واستعادة كلمة المرور",
+  "private": true,
+  "scripts": {
+    "start": "npx serve public -l 3000",
+    "check": "node --check src/js/validators.js && node --check src/js/auth-service.js && node --check src/js/app.js"
+  }
+}
