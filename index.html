@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COCO — نظام المصادقة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- شعار COCO -->
+    <header class="logo-header" aria-label="شعار COCO">
+      <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="6" width="52" height="52" rx="16" stroke="#FFFFFF" stroke-width="3.5"/>
+        <path d="M40 24C37.8 21.5 34.6 20 31 20C24.3726 20 19 25.3726 19 32C19 38.6274 24.3726 44 31 44C34.6 44 37.8 42.5 40 40" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="43" cy="32" r="3" fill="#FFFFFF"/>
+      </svg>
+      <span class="brand-name">COCO</span>
+    </header>
+
+    <!-- رسالة التنبيه -->
+    <div id="alert-box" class="alert hidden" role="alert"></div>
+
+    <!-- الصفحة 1: إنشاء حساب (بدون ترقيم) -->
+    <section id="view-register" class="auth-view active">
+      <h1 class="view-title">إنشاء حساب</h1>
+
+      <form id="form-register" novalidate>
+        <div class="field-group">
+          <label for="reg-email">البريد الإلكتروني</label>
+          <input type="email" id="reg-email" placeholder="name@example.com" dir="ltr" required />
+        </div>
+
+        <div class="field-group">
+          <label for="reg-password">كلمة المرور</label>
+          <div class="input-wrapper">
+            <input type="password" id="reg-password" placeholder="••••••••" dir="ltr" required />
+            <button type="button" class="toggle-pass" data-target="reg-password" aria-label="إظهار أو إخفاء كلمة المرور">إظهار</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="reg-otp">رمز التحقق</label>
+          <div class="otp-row">
+            <input type="text" id="reg-otp" inputmode="numeric" maxlength="6" placeholder="000000" dir="ltr" required />
+            <button type="button" id="btn-send-reg-otp" class="btn-secondary">إرسال الرمز</button>
+          </div>
+          <small id="reg-otp-hint" class="otp-hint"></small>
+        </div>
+
+        <button type="submit" class="btn-primary">تسجيل</button>
+      </form>
+
+      <div class="switch-link-wrapper">
+        <span>هل لديك حساب؟</span>
+        <button type="button" class="link-btn" data-nav="login">تسجيل الدخول</button>
+      </div>
+    </section>
+
+    <!-- الصفحة 2: تسجيل الدخول -->
+    <section id="view-login" class="auth-view hidden">
+      <h1 class="view-title">تسجيل الدخول</h1>
+
+      <form id="form-login" novalidate>
+        <div class="field-group">
+          <label for="login-email">البريد الإلكتروني</label>
+          <input type="email" id="login-email" placeholder="name@example.com" dir="ltr" required />
+        </div>
+
+        <div class="field-group">
+          <label for="login-password">كلمة المرور</label>
+          <div class="input-wrapper">
+            <input type="password" id="login-password" placeholder="••••••••" dir="ltr" required />
+            <button type="button" class="toggle-pass" data-target="login-password" aria-label="إظهار أو إخفاء كلمة المرور">إظهار</button>
+          </div>
+        </div>
+
+        <div class="forgot-row">
+          <button type="button" class="link-btn subtle" data-nav="reset">هل نسيت كلمة المرور؟</button>
+        </div>
+
+        <button type="submit" class="btn-primary">تسجيل</button>
+      </form>
+
+      <div class="switch-link-wrapper">
+        <span>ليس لديك حساب؟</span>
+        <button type="button" class="link-btn" data-nav="register">إنشاء حساب</button>
+      </div>
+    </section>
+
+    <!-- الصفحة 3: استعادة كلمة المرور -->
+    <section id="view-reset" class="auth-view hidden">
+      <h1 class="view-title">إعادة تعيين كلمة المرور</h1>
+
+      <form id="form-reset" novalidate>
+        <div class="field-group">
+          <label for="reset-email">البريد الإلكتروني</label>
+          <input type="email" id="reset-email" placeholder="name@example.com" dir="ltr" required />
+        </div>
+
+        <div class="field-group">
+          <label for="reset-otp">رمز التحقق</label>
+          <div class="otp-row">
+            <input type="text" id="reset-otp" inputmode="numeric" maxlength="6" placeholder="000000" dir="ltr" required />
+            <button type="button" id="btn-send-reset-otp" class="btn-secondary">إرسال الرمز</button>
+          </div>
+          <small id="reset-otp-hint" class="otp-hint"></small>
+        </div>
+
+        <div class="field-group">
+          <label for="reset-new-password">كلمة المرور الجديدة</label>
+          <div class="input-wrapper">
+            <input type="password" id="reset-new-password" placeholder="••••••••" dir="ltr" required />
+            <button type="button" class="toggle-pass" data-target="reset-new-password" aria-label="إظهار أو إخفاء كلمة المرور">إظهار</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="reset-confirm-password">تأكيد كلمة المرور</label>
+          <div class="input-wrapper">
+            <input type="password" id="reset-confirm-password" placeholder="••••••••" dir="ltr" required />
+            <button type="button" class="toggle-pass" data-target="reset-confirm-password" aria-label="إظهار أو إخفاء كلمة المرور">إظهار</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">حفظ ودخول</button>
+      </form>
+
+      <div class="switch-link-wrapper">
+        <button type="button" class="link-btn" data-nav="login">العودة إلى تسجيل الدخول</button>
+      </div>
+    </section>
+
+    <!-- شاشة الجلسة النشطة بعد الدخول الفعلي -->
+    <section id="view-dashboard" class="auth-view hidden">
+      <div class="session-box">
+        <div class="status-badge">تم تسجيل الدخول بنجاح</div>
+        <h2 class="session-title">مرحباً بك في COCO</h2>
+        <p id="session-user-email" class="session-email" dir="ltr"></p>
+        <button type="button" id="btn-logout" class="btn-primary">تسجيل الخروج</button>
+      </div>
+    </section>
+
+    <!-- حقوق النشر -->
+    <footer class="footer-rights">
+      © 2026 COCO. جميع الحقوق محفوظة.
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

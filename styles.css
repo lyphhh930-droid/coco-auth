@@ -1,0 +1,286 @@
+:root {
+  --emerald-bg: #043927;
+  --surface-white: #FFFFFF;
+  --text-light: #FFFFFF;
+  --text-muted: rgba(255, 255, 255, 0.78);
+  --text-dark: #111827;
+  --input-bg: #FFFFFF;
+  --input-border: rgba(255, 255, 255, 0.25);
+  --control-height: 48px;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Cairo', sans-serif;
+}
+
+html, body {
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--emerald-bg);
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+/* حاوية متساوية العرض وبدون أي إطار خارجي */
+.container {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+}
+
+/* الشعار */
+.logo-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.brand-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--text-light);
+}
+
+/* العناوين */
+.view-title {
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 18px;
+  color: var(--text-light);
+}
+
+/* التنبيهات */
+.alert {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.alert.error {
+  background-color: rgba(220, 38, 38, 0.2);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  color: #FEE2E2;
+}
+
+.alert.success {
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #FFFFFF;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* النماذج والحقول بقياسات متساوية */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+input {
+  width: 100%;
+  height: var(--control-height);
+  padding: 0 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--input-border);
+  background-color: var(--input-bg);
+  color: var(--text-dark);
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+  transition: box-shadow 0.2s ease;
+}
+
+input:focus {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  padding-left: 64px;
+}
+
+.toggle-pass {
+  position: absolute;
+  left: 12px;
+  background: none;
+  border: none;
+  color: #4B5563;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* صف رمز التحقق */
+.otp-row {
+  display: flex;
+  gap: 10px;
+  direction: rtl;
+}
+
+.otp-row input {
+  flex: 1;
+  text-align: center;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+}
+
+.btn-secondary {
+  height: var(--control-height);
+  padding: 0 16px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background-color: transparent;
+  color: var(--text-light);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.otp-hint {
+  font-size: 12.5px;
+  color: #E5E7EB;
+  min-height: 18px;
+}
+
+/* الزر الأساسي بنفس قياس الحقول */
+.btn-primary {
+  width: 100%;
+  height: var(--control-height);
+  margin-top: 6px;
+  border: none;
+  border-radius: var(--radius);
+  background-color: var(--surface-white);
+  color: var(--emerald-bg);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.94;
+}
+
+.btn-primary:active {
+  transform: scale(0.99);
+}
+
+/* الروابط */
+.forgot-row {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.switch-link-wrapper {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.link-btn.subtle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* شاشة الجلسة */
+.session-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 12px 0;
+}
+
+.status-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.16);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.session-title {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.session-email {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+/* حقوق النشر */
+.footer-rights {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.68);
+}
